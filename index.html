@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trendex Windows & Doors — Back Office Automation Plan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* ===========================================
+           CSS CUSTOM PROPERTIES (THEME)
+           Change these to adjust the entire presentation
+           =========================================== */
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f7f7f7;
+            --text-primary: #000000;
+            --text-secondary: #555555;
+            --text-muted: #888888;
+            --accent: #ff3300;
+            --accent-light: rgba(255, 51, 0, 0.1);
+            --grid: rgba(0, 0, 0, 0.04);
+            --border: #e5e5e5;
+            --font-display: 'Archivo', sans-serif;
+            --font-body: 'Nunito', sans-serif;
+            --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* ===========================================
+           RESET & BASE
+           =========================================== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html {
+            scroll-behavior: smooth;
+            scroll-snap-type: y mandatory;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(var(--grid) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        /* ===========================================
+           SLIDE CONTAINER
+           =========================================== */
+        .slide {
+            min-height: 100vh;
+            padding: clamp(2rem, 5vw, 4rem);
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .slide-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* ===========================================
+           TYPOGRAPHY
+           =========================================== */
+        .eyebrow {
+            font-family: var(--font-display);
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        
+        h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 7vw, 5rem);
+            font-weight: 800;
+            line-height: 0.95;
+            margin-bottom: 1.5rem;
+        }
+        
+        h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 1.5rem;
+        }
+        
+        h3 {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+        }
+        
+        .highlight { color: var(--accent); }
+        
+        .lead {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            line-height: 1.7;
+        }
+        
+        .lead-bordered {
+            border-left: 3px solid var(--text-primary);
+            padding-left: 1.5rem;
+        }
+
+        /* ===========================================
+           CARDS & LISTS
+           =========================================== */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .card {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-left: 3px solid var(--accent);
+        }
+        
+        .card-number {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+        
+        .card h3 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        
+        .pain-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .pain-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--bg-secondary);
+        }
+        
+        .pain-list .icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .pain-list strong {
+            display: block;
+            font-family: var(--font-display);
+            font-weight: 800;
+        }
+
+        /* ===========================================
+           COMPARISON TABLE
+           =========================================== */
+        .comparison {
+            margin-top: 2rem;
+            overflow-x: auto;
+        }
+        
+        .comparison table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+        
+        .comparison th {
+            font-family: var(--font-display);
+            font-weight: 800;
+            text-align: left;
+            padding: 1rem;
+            background: var(--text-primary);
+            color: var(--bg-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.75rem;
+        }
+        
+        .comparison td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+        
+        .comparison tr:nth-child(even) {
+            background: var(--bg-secondary);
+        }
+        
+        .comparison .current { color: var(--text-muted); }
+        .comparison .automated { color: var(--text-primary); font-weight: 600; }
+
+        /* ===========================================
+           TIMELINE / PHASES
+           =========================================== */
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .phase {
+            position: relative;
+            padding-left: 2rem;
+            border-left: 3px solid var(--border);
+        }
+        
+        .phase.active { border-left-color: var(--accent); }
+        
+        .phase-number {
+            position: absolute;
+            left: -1rem;
+            top: 0;
+            width: 2rem;
+            height: 2rem;
+            background: var(--accent);
+            color: white;
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .phase h3 {
+            margin-bottom: 0.25rem;
+        }
+        
+        .phase .duration {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+        
+        .phase ul {
+            list-style: none;
+        }
+        
+        .phase li {
+            padding: 0.25rem 0;
+            font-size: 0.95rem;
+        }
+        
+        .phase li::before {
+            content: "→ ";
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* ===========================================
+           ROI / STATS
+           =========================================== */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .stat {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: var(--bg-secondary);
+        }
+        
+        .stat-value {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1;
+        }
+        
+        .stat-label {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+        
+        .roi-table {
+            margin-top: 2rem;
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .roi-table th, .roi-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .roi-table th {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            background: var(--text-primary);
+            color: white;
+        }
+        
+        .roi-table .savings {
+            color: var(--accent);
+            font-weight: 700;
+            font-family: var(--font-display);
+        }
+        
+        .roi-table tfoot td {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1.25rem;
+            background: var(--bg-secondary);
+        }
+
+        /* ===========================================
+           TOOL STACK
+           =========================================== */
+        .tool-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .tool {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.25rem;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+        }
+        
+        .tool-name {
+            font-family: var(--font-display);
+            font-weight: 800;
+        }
+        
+        .tool-price {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        /* ===========================================
+           NEXT STEPS
+           =========================================== */
+        .steps {
+            counter-reset: step;
+            list-style: none;
+            margin-top: 2rem;
+        }
+        
+        .steps li {
+            counter-increment: step;
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .steps li::before {
+            content: counter(step);
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 2rem;
+            color: var(--accent);
+            min-width: 2.5rem;
+        }
+        
+        .steps strong {
+            display: block;
+            font-family: var(--font-display);
+            font-weight: 800;
+            margin-bottom: 0.25rem;
+        }
+
+        /* ===========================================
+           ANIMATIONS
+           =========================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+        }
+        
+        .slide.visible .reveal {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .reveal:nth-child(1) { transition-delay: 0.05s; }
+        .reveal:nth-child(2) { transition-delay: 0.1s; }
+        .reveal:nth-child(3) { transition-delay: 0.15s; }
+        .reveal:nth-child(4) { transition-delay: 0.2s; }
+        .reveal:nth-child(5) { transition-delay: 0.25s; }
+
+        /* ===========================================
+           NAVIGATION
+           =========================================== */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--accent);
+            width: 0%;
+            z-index: 100;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-dots {
+            position: fixed;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            z-index: 100;
+        }
+        
+        .nav-dot {
+            width: 10px;
+            height: 10px;
+            border: 2px solid var(--text-primary);
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-dot:hover {
+            background: var(--text-secondary);
+        }
+        
+        .nav-dot.active {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+        
+        .slide-counter {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+        
+        .slide-counter .current {
+            color: var(--accent);
+            font-size: 1.5rem;
+        }
+
+        /* ===========================================
+           RESPONSIVE
+           =========================================== */
+        @media (max-width: 768px) {
+            .nav-dots { display: none; }
+            .slide { padding: 1.5rem; }
+            .card-grid, .timeline { grid-template-columns: 1fr; }
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+            html { scroll-behavior: auto; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-bar"></div>
+    
+    <!-- Navigation Dots -->
+    <nav class="nav-dots"></nav>
+    
+    <!-- Slide Counter -->
+    <div class="slide-counter">
+        <span class="current">01</span> / <span class="total">12</span>
+    </div>
+
+    <!-- ===========================================
+         SLIDE 1: TITLE
+         =========================================== -->
+    <section class="slide" data-title="Title">
+        <div class="slide-inner">
+            <p class="eyebrow reveal">Back Office Automation Plan</p>
+            <h1 class="reveal">
+                Trendex<br>
+                Windows <span class="highlight">&</span><br>
+                Doors
+            </h1>
+            <p class="lead lead-bordered reveal">A systematic approach to streamlining operations, from lead capture to job completion.</p>
+        </div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 2: COMPANY OVERVIEW
+         =========================================== -->
+    <section class="slide" data-title="Overview">
+        <div class="slide-inner">
+            <p class="eyebrow reveal">Company Overview</p>
+            <h2 class="reveal">25+ Years of<br>Excellence in<br><span class="highlight">South Florida</span></h2>
+            <div class="card-grid">
+                <div class="card reveal">
+                    <h3>Hurricane Protection</h3>
+                    <p>Impact windows, doors, shutters, and storefront systems for residential and commercial customers.</p>
+                </div>
+                <div class="card reveal">
+                    <h3>Trusted Partners</h3>
+                    <p>Working closely with architects, project managers, and contractors across the region.</p>
+                </div>
+                <div class="card reveal">
+                    <h3>Premium Products</h3>
+                    <p>PGT, CGI, Custom Window Systems, and other top manufacturers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 3: PAIN POINTS
+         =========================================== -->
+    <section class="slide" data-title="Challenges">
+        <div class="slide-inner">
+            <p class="eyebrow reveal">Current Challenges</p>
+            <h2 class="reveal">Common Industry<br><span class="highlight">Pain Points</span></h2>
+            <ul class="pain-list">
+                <li class="reveal">
+                    <span class="icon">⏱️</span>
+                    <div><strong>Manual Quote Generation</strong>Measuring, pricing, and proposals take hours</div>
+                </li>
+                <li class="reveal">
+                    <span class="icon">📉</span>
+                    <div><strong>Lost Leads</strong>Prospects fall through cracks without tracking</div>
+                </li>
+                <li class="reveal">
+                    <span class="icon">📅</span>
+                    <div><strong>Scheduling Chaos</strong>Coordinating crews, deliveries, and customers</div>
+                </li>
+                <li class="reveal">
+                    <span class="icon">📄</span>
+                    <div><strong>Paper-Heavy Processes</strong>Permits, contracts, warranties, inspections</div>
+                </li>
+                <li class="reveal">
+                    <span class="icon">📦</span>
+                    <div><strong>Supplier Coordination</strong>Managing orders across manufacturers</div>
+                </li>
+                <li class="reveal">
+                    <span class="icon">💰</span>
+                    <div><strong>Cash Flow Gaps</strong>Deposits, progress payments, invoicing</div>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 4: CRM & SALES
+         =========================================== -->
+    <section class="slide" data-title="CRM">
+        <div class="slide-inner">
+            <p class="eyebrow reveal">Automation Area 1</p>
+            <h2 class="reveal">CRM & Sales<br><span class="highlight">Pipeline</span></h2>
+            <div class="comparison reveal">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Process</th>
+                            <th>Current State</th>
+                            <th>Automated State</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Lead Capture</td>
+                            <td class="current">Manual entry, sticky notes</td>
+                            <td class="automated">Auto-import from website, Yelp, Angi</td>
+                        </tr>
+                        <tr>
+                            <td>Follow-up</td>
+                            <td class="current">Memory-based</td>
+                            <td class="automated">Automated email/text sequences</td>
+                        </tr>
+                        <tr>
+                            <td>Quote Generation</td>
+                            <td class="current">Manual spreadsheets</td>
+                            <td class="automated">AI-powered pricing tool</td>
+                        </tr>
+                        <tr>
+                            <td>Proposals</td>
+                            <td class="current">Email attachments</td>
+                            <td class="automated">Digital proposals with e-signature</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 5: JOB MANAGEMENT
+         =========================================== -->
+    <section class="slide" data-title="Jobs">
+        <div class="slide-inner">
+            <p class="eyebrow reveal">Automation Area 2</p>
+            <h2 class="reveal">Project & Job<br><span class="highlight">Management</span></h2>
+            <div class="comparison reveal">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Process</th>
+                            <th>Current State</th>
+                            <th>Automated State</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Job Scheduling</td>
+                            <td class="current">Whiteboard/calendar</td>
+                            <td class="automated">Digital scheduling with crew app</td>
+                        </tr>
+                        <tr>
+                            <td>Crew Dispatch</td>
+                            <td class="current">Phone calls</td>
+                            <td class="automated">Mobile app with job details & maps</td>
+                        </tr>
+                        <tr>
+                            <td>Customer Updates</td>
+                            <td class="current">Manual calls</td>
+                            <td class="automated">"Crew arriving in 30 min" SMS</td>
+                        </tr>
+                        <tr>
+                            <td>Permit Tracking</td>
+                            <td class="current">Manual filing</td>
+                            <td class="automated">Digital dashboard with alerts</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 6: INVENTORY & FINANCE
+         =========================================== -->
+    <section class="slide" data-title="Operations">
+        <div class="slide-inner">
+            <p class="eyebrow reveal">Automation Areas 3 & 4</p>
+            <h2 class="reveal">Inventory &<br><span class="highlight">Finance</span></h2>
+            <div class="card-grid">
+                <div class="card reveal">
+                    <div class="card-number">3</div>
+                    <h3>Inventory Management</h3>
+                    <p>Real-time tracking, auto-reorder alerts, supplier EDI integration, demand prediction for hurricane season.</p>
+                </div>
+                <div class="card reveal">
+                    <div class="card-number">4</div>
+                    <h3>Finance & Accounting</h3>
+                    <p>Auto-invoicing from completed jobs, online payments, AR aging alerts, cash flow prediction.</p>
+                </div>
+                <div class="card reveal">
+                    <div class="card-number">5</div>
+                    <h3>Customer Service</h3>
+                    <p>Automated reminders, proactive status updates, warranty database, AI chatbot for inquiries.</p>
+                </div>
+                <div class="card reveal">
+                    <div class="card-number">6</div>
+                    <h3>Marketing</h3>
+                    <p>Automated campaigns, review requests, referral tracking, AI-optimized ad management.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 7: COMPLIANCE & HR
+         =========================================== -->
+    <section class="slide" data-title="Compliance">
+        <div class="slide-inner">
+            <p class="eyebrow reveal">Automation Areas 7 & 8</p>
+            <h2 class="reveal">Compliance &<br><span class="highlight">Team</span></h2>
+            <div class="card-grid">
+                <div class="card reveal">
+                    <div class="card-number">7</div>
+                    <h3>Compliance & Docs</h3>
+                    <p>E-signature contracts, digital permit tracking, auto-populated applications, insurance cert alerts.</p>
+                </div>
+                <div class="card reveal">
+                    <div class="card-number">8</div>
+                    <h3>HR & Team</h3>
+                    <p>Mobile time tracking with GPS, auto-payroll, skill-based scheduling, performance metrics.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 8: IMPLEMENTATION ROADMAP
+         =========================================== -->
+    <section class="slide" data-title="Roadmap">
+        <div class="slide-inner">
+            <p class="eyebrow reveal">Implementation</p>
+            <h2 class="reveal">6-Month<br><span class="highlight">Roadmap</span></h2>
+            <div class="timeline">
+                <div class="phase active reveal">
+                    <div class="phase-number">1</div>
+                    <h3>Foundation</h3>
+                    <p class="duration">Months 1-2 • $500-1,500/mo</p>
+                    <ul>
+                        <li>CRM setup (HubSpot/Pipedrive)</li>
+                        <li>Job management (Jobber)</li>
+                        <li>QuickBooks integration</li>
+                        <li>E-signature (DocuSign)</li>
+                        <li>Appointment reminders</li>
+                    </ul>
+                </div>
+                <div class="phase reveal">
+                    <div class="phase-number">2</div>
+                    <h3>Optimization</h3>
+                    <p class="duration">Months 3-4 • $1,000-2,500/mo</p>
+                    <ul>
+                        <li>Inventory management</li>
+                        <li>Customer portal</li>
+                        <li>Review automation</li>
+                        <li>Email marketing</li>
+                        <li>Supplier ordering</li>
+                    </ul>
+                </div>
+                <div class="phase reveal">
+                    <div class="phase-number">3</div>
+                    <h3>AI Enhancement</h3>
+                    <p class="duration">Months 5-6 • $500-1,000/mo</p>
+                    <ul>
+                        <li>AI email triage</li>
+                        <li>Smart quote generation</li>
+                        <li>Predictive analytics</li>
+                        <li>AI chatbot</li>
+                        <li>Auto-reporting</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 9: ROI
+         =========================================== -->
+    <section class="slide" data-title="ROI">
+        <div class="slide-inner">
+            <p class="eyebrow reveal">Return on Investment</p>
+            <h2 class="reveal">Estimated Annual<br><span class="highlight">Savings</span></h2>
+            <table class="roi-table reveal">
+                <thead>
+                    <tr>
+                        <th>Area</th>
+                        <th>Current Cost</th>
+                        <th>Automated</th>
+                        <th>Savings</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Admin Time (20 hrs/wk)</td>
+                        <td>$26,000</td>
+                        <td>$6,500</td>
+                        <td class="savings">$19,500</td>
+                    </tr>
+                    <tr>
+                        <td>Lost Leads (5/mo)</td>
+                        <td>$120,000</td>
+                        <td>$24,000</td>
+                        <td class="savings">$96,000</td>
+                    </tr>
+                    <tr>
+                        <td>Late Invoices (2%)</td>
+                        <td>$20,000</td>
+                        <td>$5,000</td>
+                        <td class="savings">$15,000</td>
+                    </tr>
+                    <tr>
+                        <td>Inventory Waste (5%)</td>
+                        <td>$25,000</td>
+                        <td>$10,000</td>
+                        <td class="savings">$15,000</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3">Total Potential Savings</td>
+                        <td class="savings">$145,500/year</td>
+                    </tr>
+                </tfoot>
+            </table>
+            <p class="reveal" style="margin-top: 1rem; color: var(--text-muted); font-size: 0.875rem;">*Based on $1M annual revenue. Actual savings vary.</p>
+        </div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 10: TOOL STACK
+         =========================================== -->
+    <section class="slide" data-title="Tools">
+        <div class="slide-inner">
+            <p class="eyebrow reveal">Recommended</p>
+            <h2 class="reveal">Tool<br><span class="highlight">Stack</span></h2>
+            <div class="tool-grid">
+                <div class="tool reveal">
+                    <span class="tool-name">CRM — HubSpot</span>
+                    <span class="tool-price">$0-50/mo</span>
+                </div>
+                <div class="tool reveal">
+                    <span class="tool-name">Jobs — Jobber</span>
+                    <span class="tool-price">$69-259/mo</span>
+                </div>
+                <div class="tool reveal">
+                    <span class="tool-name">Accounting — QuickBooks</span>
+                    <span class="tool-price">$30-200/mo</span>
+                </div>
+                <div class="tool reveal">
+                    <span class="tool-name">E-Sign — DocuSign</span>
+                    <span class="tool-price">$10-40/mo</span>
+                </div>
+                <div class="tool reveal">
+                    <span class="tool-name">Comms — Podium</span>
+                    <span class="tool-price">$300+/mo</span>
+                </div>
+                <div class="tool reveal">
+                    <span class="tool-name">Marketing — Mailchimp</span>
+                    <span class="tool-price">$0-100/mo</span>
+                </div>
+                <div class="tool reveal">
+                    <span class="tool-name">AI Assistant — Custom</span>
+                    <span class="tool-price">$50-200/mo</span>
+                </div>
+            </div>
+            <p class="reveal" style="margin-top: 2rem; font-family: var(--font-display); font-weight: 800; font-size: 1.25rem;">Total: <span class="highlight">$500-1,500/month</span> for core stack</p>
+        </div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 11: NEXT STEPS
+         =========================================== -->
+    <section class="slide" data-title="Next Steps">
+        <div class="slide-inner">
+            <p class="eyebrow reveal">Getting Started</p>
+            <h2 class="reveal">Next<br><span class="highlight">Steps</span></h2>
+            <ol class="steps">
+                <li class="reveal">
+                    <div>
+                        <strong>Discovery Call</strong>
+                        Understand current processes, pain points, and priorities
+                    </div>
+                </li>
+                <li class="reveal">
+                    <div>
+                        <strong>Tool Audit</strong>
+                        Review existing software and identify integration opportunities
+                    </div>
+                </li>
+                <li class="reveal">
+                    <div>
+                        <strong>Pilot Program</strong>
+                        Start with CRM + job management (highest impact)
+                    </div>
+                </li>
+                <li class="reveal">
+                    <div>
+                        <strong>Training & Adoption</strong>
+                        Ensure team buy-in with hands-on training
+                    </div>
+                </li>
+                <li class="reveal">
+                    <div>
+                        <strong>Iterate & Scale</strong>
+                        Add automation layers based on what works
+                    </div>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 12: CLOSING
+         =========================================== -->
+    <section class="slide" data-title="Contact">
+        <div class="slide-inner">
+            <p class="eyebrow reveal">Let's Talk</p>
+            <h1 class="reveal">Ready to<br><span class="highlight">Transform</span><br>Your Business?</h1>
+            <p class="lead lead-bordered reveal">Contact Mike Maseda to discuss implementation and get started on your automation journey.</p>
+        </div>
+    </section>
+
+    <!-- ===========================================
+       JAVASCRIPT: Navigation & Animations
+       =========================================== -->
+    <script>
+        /* ===========================================
+           SLIDE PRESENTATION CONTROLLER
+           =========================================== */
+        class SlidePresentation {
+            constructor() {
+                this.slides = document.querySelectorAll('.slide');
+                this.navDots = document.querySelector('.nav-dots');
+                this.progressBar = document.querySelector('.progress-bar');
+                this.currentSpan = document.querySelector('.slide-counter .current');
+                this.totalSpan = document.querySelector('.slide-counter .total');
+                this.currentIndex = 0;
+                
+                this.init();
+            }
+            
+            init() {
+                // Set total slides
+                this.totalSpan.textContent = String(this.slides.length).padStart(2, '0');
+                
+                // Create nav dots
+                this.slides.forEach((slide, i) => {
+                    const dot = document.createElement('button');
+                    dot.className = 'nav-dot';
+                    dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+                    dot.addEventListener('click', () => this.goToSlide(i));
+                    this.navDots.appendChild(dot);
+                });
+                
+                // Intersection Observer for animations
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            this.currentIndex = [...this.slides].indexOf(entry.target);
+                            this.updateUI();
+                        }
+                    });
+                }, { threshold: 0.5 });
+                
+                this.slides.forEach(slide => observer.observe(slide));
+                
+                // Keyboard navigation
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ') {
+                        e.preventDefault();
+                        this.next();
+                    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+                        e.preventDefault();
+                        this.prev();
+                    }
+                });
+                
+                // Initial state
+                this.slides[0].classList.add('visible');
+                this.updateUI();
+            }
+            
+            updateUI() {
+                // Update progress bar
+                const progress = ((this.currentIndex + 1) / this.slides.length) * 100;
+                this.progressBar.style.width = `${progress}%`;
+                
+                // Update counter
+                this.currentSpan.textContent = String(this.currentIndex + 1).padStart(2, '0');
+                
+                // Update nav dots
+                this.navDots.querySelectorAll('.nav-dot').forEach((dot, i) => {
+                    dot.classList.toggle('active', i === this.currentIndex);
+                });
+            }
+            
+            goToSlide(index) {
+                this.slides[index].scrollIntoView({ behavior: 'smooth' });
+            }
+            
+            next() {
+                if (this.currentIndex < this.slides.length - 1) {
+                    this.goToSlide(this.currentIndex + 1);
+                }
+            }
+            
+            prev() {
+                if (this.currentIndex > 0) {
+                    this.goToSlide(this.currentIndex - 1);
+                }
+            }
+        }
+        
+        // Initialize
+        new SlidePresentation();
+    </script>
+</body>
+</html>
